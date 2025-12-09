@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import Products from "./Products";
 import "./App.css";
+import { ecomContext } from "./context/EcomProvider";
 
 export default function App() {
   useEffect(() => {
     fetchProduct();
   }, []);
-
-  const [data, setData] = useState([]);
+  const { data, setData } = useContext(ecomContext);
 
   async function fetchProduct() {
     try {

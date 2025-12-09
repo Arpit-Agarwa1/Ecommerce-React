@@ -1,6 +1,19 @@
-import React from "react";
+import React, { createContext, useContext, useState } from "react";
+import { Link } from "react-router-dom";
+import { ecomContext } from "./context/EcomProvider";
 
 export default function Products({ data }) {
+  const {
+    addToCart,
+    disableBtn,
+    btnDisable,
+    incHandel,
+    decHandel,
+    setCart,
+    removeFromCart,
+    cart,
+  } = useContext(ecomContext);
+
   return (
     <div>
       <div className="container">
@@ -11,10 +24,36 @@ export default function Products({ data }) {
                 <h3>{obj.title}</h3>
               </div>
               <div className="image">
-                <img src={obj.image} alt="" />
+                <Link to={`/product/${obj.id}`}>
+                  <img src={obj.image} alt="" />
+                </Link>
               </div>
               <div className="price">{obj.price}</div>
               <div className="description">{obj.description}</div>
+              {btnDisable.includes(obj.id) && (
+                <div className="cart-btns">
+                  <button onClick={() => incHandel(obj)}>+</button>
+                  <div className="cart-qty">{obj.quantity}</div>
+                  <button onClick={() => decHandel(obj)}>-</button>
+                  <button
+                    className="delete-btn"
+                    onClick={() => removeFromCart(obj)}
+                  >
+                    🗑️
+                  </button>
+                </div>
+              )}
+              {!btnDisable.includes(obj.id) && (
+                <button
+                  className={btnDisable.includes(obj.id) ? "hidden" : ""}
+                  onClick={() => {
+                    disableBtn(obj.id);
+                  }}
+                  // disabled={btnDisable.includes(obj.id)}
+                >
+                  Add to Cart
+                </button>
+              )}
             </div>
           );
         })}
