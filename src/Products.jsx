@@ -33,7 +33,9 @@ export default function Products({ data }) {
               {btnDisable.includes(obj.id) && (
                 <div className="cart-btns">
                   <button onClick={() => incHandel(obj)}>+</button>
-                  <div className="cart-qty">{obj.quantity}</div>
+                  <div className="cart-qty">
+                    {cart.find((item) => item.id === obj.id)?.quantity || 1}
+                  </div>
                   <button onClick={() => decHandel(obj)}>-</button>
                   <button
                     className="delete-btn"

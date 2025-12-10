@@ -15,8 +15,8 @@ export default function EcomProvider({ children }) {
   function incHandel(product) {
     setCart(
       cart.map((cartProduct) => {
-        return product.id === cartProduct.id
-          ? { ...product, quantity: product.quantity + 1 }
+        return cartProduct.id === product.id
+          ? { ...cartProduct, quantity: cartProduct.quantity + 1 }
           : cartProduct;
       })
     );
@@ -30,8 +30,8 @@ export default function EcomProvider({ children }) {
   function decHandel(product) {
     setCart(
       cart.map((cartProduct) => {
-        return product.id === cartProduct.id
-          ? { ...product, quantity: product.quantity - 1 }
+        return cartProduct.id === product.id
+          ? { ...cartProduct, quantity: cartProduct.quantity - 1 }
           : cartProduct;
       })
     );
